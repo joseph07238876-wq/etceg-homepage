@@ -1,0 +1,37 @@
+/* 학교 전담 페이지 */
+header.cover.sch{background:linear-gradient(135deg,var(--slate),color-mix(in srgb,var(--slate) 70%,var(--red)))}
+.cover .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cover .facts span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px}
+.now{border:2px solid var(--red);border-radius:18px;padding:20px 22px;margin:28px 0 0}
+.now h2{margin:0 0 10px}
+.now ol{margin:0;padding-left:20px}
+.now li{margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{min-height:42px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 18px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pa{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--bg)}
+.pa.eng{border:2px solid var(--red);background:var(--redp)}
+.pa h4{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pa h4 .sp{font:500 13px "Noto Sans KR",sans-serif;color:var(--mute)}
+.pa h4 .eb{font-size:12px;background:var(--red);color:#fff;border-radius:999px;padding:1px 9px}
+.pa ul{list-style:none;margin:8px 0 0;padding:0}
+.pa li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;padding:7px 0;border-top:1px dashed var(--line);font-size:15px;align-items:baseline}
+.pa li .r{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.pa li .w{color:var(--mute);font-size:14px;white-space:nowrap}
+.pa li .ty{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;color:var(--mute);vertical-align:1px}
+.pa li.dec{background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:8px;padding-left:6px;padding-right:6px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat div{background:var(--card);border-radius:14px;padding:14px}
+.stat b{display:block;font:700 26px "IBM Plex Sans KR",sans-serif;color:var(--red)}
+.stat span{font-size:14px;color:var(--mute)}
+.grp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.grp b.h{display:block;margin-bottom:4px}
+.grp .when{font-size:13px;color:var(--mute);margin-left:6px;font-weight:500}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.club{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.club b{font-size:16px}
+.club .cat{font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
+.club p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.55}
+.club.g3{background:var(--card)}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:640px){.pa li{grid-template-columns:minmax(0,1fr) auto}.pa li .w{grid-column:1/-1}}
