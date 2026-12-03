@@ -104,10 +104,10 @@ function mount(root){
       const de=list.filter(e=>e.d===k);const seen=new Set();
       de.forEach(e=>{const id=e.k+e.t;if(!sch&&seen.has(id))return;seen.add(id);
         const both=!sch&&de.filter(x=>x.t===e.t&&x.k===e.k).length>1;
-        const t=el("span","ev k-"+e.k,(sch?"":both?"":SN[e.s].slice(0,2)+" ")+e.t);t.title=(both?"성산고·성서고 ":SN[e.s]+" ")+e.t;c.append(t)});
+        const t=el("span","ev k-"+e.k,(sch?"":both?"성산고·성서고 ":SN[e.s]+" ")+e.t);t.title=(both?"성산고·성서고 ":SN[e.s]+" ")+e.t;c.append(t)});
       if(de.some(e=>e.k==="exam"))c.classList.add("has-exam");
       if(de.length||hn){c.classList.add("has");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",(m+1)+"월 "+d+"일"+(hn?" "+hn:"")+(de.length?" 일정 "+de.length+"개":""));
-        const show=()=>{grid.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));c.classList.add("on");sel.replaceChildren(el("b",null,fmt(k)));const u=el("ul");if(hn)u.append(el("li","k-hol",hn+" (공휴일)"));const sn=new Set();de.forEach(e=>{const both=!sch&&de.filter(x=>x.t===e.t).length>1;const id=e.t;if(both&&sn.has(id))return;sn.add(id);u.append(el("li","k-"+e.k,(sch?"":both?"성산·성서 ":SN[e.s]+" ")+e.t))});sel.append(u)};
+        const show=()=>{grid.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));c.classList.add("on");sel.replaceChildren(el("b",null,fmt(k)));const u=el("ul");if(hn)u.append(el("li","k-hol",hn+" (공휴일)"));const sn=new Set();de.forEach(e=>{const both=!sch&&de.filter(x=>x.t===e.t).length>1;const id=e.t;if(both&&sn.has(id))return;sn.add(id);u.append(el("li","k-"+e.k,(sch?"":both?"성산고·성서고 ":SN[e.s]+" ")+e.t))});sel.append(u)};
         c.onclick=show;c.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}}}
       grid.append(c)}
     const tail=(7-(first+days)%7)%7;for(let i=0;i<tail;i++)grid.append(el("div","cal-d empty"));
@@ -115,7 +115,7 @@ function mount(root){
     up.replaceChildren(el("h4",null,"다가오는 일정"));const ul=el("ul");
     const merged=[];list.filter(e=>e.d>=tk).forEach(e=>{const p=merged.find(x=>x.t===e.t&&x.k===e.k&&x.s===e.s&&x.end&&(parse(e.d)-parse(x.end))<=6*864e5&&e.k==="exam");if(p){p.end=e.d}else merged.push({...e,end:e.d})});
     const grouped=[];merged.forEach(e=>{const g=grouped.find(x=>x.t===e.t&&x.d===e.d&&x.end===e.end);if(g)g.s2=true;else grouped.push(e)});
-    grouped.slice(0,8).forEach(e=>{const li=el("li","k-"+e.k);li.append(el("time",null,fmt(e.d)+(e.end!==e.d?" ~ "+fmt(e.end):"")),el("span",null,(sch?"":e.s2?"성산·성서 ":SN[e.s]+" ")+e.t));ul.append(li)});
+    grouped.slice(0,8).forEach(e=>{const li=el("li","k-"+e.k);li.append(el("time",null,fmt(e.d)+(e.end!==e.d?" ~ "+fmt(e.end):"")),el("span",null,(sch?"":e.s2?"성산고·성서고 ":SN[e.s]+" ")+e.t));ul.append(li)});
     if(!grouped.length)ul.append(el("li",null,"남은 일정이 없습니다."));
     up.append(ul);
   }
