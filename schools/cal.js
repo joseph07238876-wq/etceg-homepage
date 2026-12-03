@@ -35,6 +35,20 @@ add("ss","term","겨울방학식","2026-12-29");
 both("term","개학","2027-02-01");
 add("ss","term","종업식 · 졸업식","2027-02-03");
 add("sx","term","졸업식 · 종업식","2027-02-04");
+// 국가 공휴일 (관공서의 공휴일에 관한 규정·2026/2027 월력요항 기준, 대체공휴일 포함)
+const H={
+"2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날",
+"2026-05-24":"부처님오신날","2026-05-25":"대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일",
+"2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일",
+"2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴",
+"2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절",
+"2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일",
+"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+"2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일",
+"2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴",
+"2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일",
+"2027-12-25":"성탄절","2027-12-27":"대체공휴일"};
+window.ETC_HOLIDAYS=H;
 E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 window.ETC_EVENTS=E;
 
@@ -44,7 +58,7 @@ const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth()
 const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>{const d=parse(s);return (d.getMonth()+1)+"."+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const MIN=new Date(2026,2,1),MAX=new Date(2027,1,1);
+const MIN=new Date(2026,2,1),MAX=new Date(2027,11,1);
 
 function mount(root){
   const fixed=root.dataset.school||"";let sch=fixed;
@@ -62,9 +76,9 @@ function mount(root){
   pv.onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);draw()};nx.onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);draw()};
   nav.append(pv,ttl,nx);bar.append(nav,filt);
   const grid=el("div","cal-grid");const legend=el("div","cal-legend");
-  [["exam","정기고사"],["mock","학평·모평·듣기"],["event","행사"],["term","개학·방학"]].forEach(([k,l])=>{const s=el("span","k-"+k,l);legend.append(s)});
+  [["exam","정기고사"],["mock","학평·모평·듣기"],["event","행사"],["term","개학·방학"]].forEach(([k,l])=>{const s=el("span","k-"+k,l);legend.append(s)});[["hol","일요일·공휴일"],["sat","토요일"]].forEach(([k,l])=>legend.append(el("span","lg-"+k,l)));
   const up=el("div","cal-up");const sel=el("div","cal-sel");sel.setAttribute("aria-live","polite");
-  root.append(dd,bar,grid,sel,legend,up);
+  const note=el("p","cal-note");root.append(dd,bar,note,grid,sel,legend,up);
   function evs(){return E.filter(e=>!sch||e.s===sch)}
   function draw(){
     const list=evs();
@@ -79,20 +93,21 @@ function mount(root){
     // month
     const y=cur.getFullYear(),m=cur.getMonth();ttl.textContent=y+"년 "+(m+1)+"월";
     sel.replaceChildren(el("span",null,"날짜를 누르면 그날 일정을 볼 수 있습니다."));
-    pv.disabled=cur<=MIN;nx.disabled=cur>=MAX;
+    note.textContent=cur>=new Date(2027,2,1)?"2027학년도 학사일정·학력평가·영어듣기평가 일정은 학교·교육청 발표 즉시 반영합니다. 현재는 공휴일만 표시됩니다.":"";note.hidden=!note.textContent;pv.disabled=cur<=MIN;nx.disabled=cur>=MAX;
     grid.replaceChildren();"일월화수목금토".split("").forEach((w,i)=>grid.append(el("div","cal-w"+(i===0?" sun":i===6?" sat":""),w)));
     const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
     for(let i=0;i<first;i++)grid.append(el("div","cal-d empty"));
     for(let d=1;d<=days;d++){const k=y+"-"+pad(m+1)+"-"+pad(d);const c=el("div","cal-d");
       const dow=(first+d-1)%7;if(dow===0)c.classList.add("sun");if(dow===6)c.classList.add("sat");if(k===tk)c.classList.add("today");
-      c.append(el("span","n",d));
+      c.append(el("span","n",d));const hn=H[k];
+            if(hn){c.classList.add("hol");c.append(el("span","hn",hn))}
       const de=list.filter(e=>e.d===k);const seen=new Set();
       de.forEach(e=>{const id=e.k+e.t;if(!sch&&seen.has(id))return;seen.add(id);
         const both=!sch&&de.filter(x=>x.t===e.t&&x.k===e.k).length>1;
         const t=el("span","ev k-"+e.k,(sch?"":both?"":SN[e.s].slice(0,2)+" ")+e.t);t.title=(both?"성산고·성서고 ":SN[e.s]+" ")+e.t;c.append(t)});
       if(de.some(e=>e.k==="exam"))c.classList.add("has-exam");
-      if(de.length){c.classList.add("has");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",(m+1)+"월 "+d+"일 일정 "+de.length+"개");
-        const show=()=>{grid.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));c.classList.add("on");sel.replaceChildren(el("b",null,fmt(k)));const u=el("ul");const sn=new Set();de.forEach(e=>{const both=!sch&&de.filter(x=>x.t===e.t).length>1;const id=e.t;if(both&&sn.has(id))return;sn.add(id);u.append(el("li","k-"+e.k,(sch?"":both?"성산·성서 ":SN[e.s]+" ")+e.t))});sel.append(u)};
+      if(de.length||hn){c.classList.add("has");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",(m+1)+"월 "+d+"일"+(hn?" "+hn:"")+(de.length?" 일정 "+de.length+"개":""));
+        const show=()=>{grid.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));c.classList.add("on");sel.replaceChildren(el("b",null,fmt(k)));const u=el("ul");if(hn)u.append(el("li","k-hol",hn+" (공휴일)"));const sn=new Set();de.forEach(e=>{const both=!sch&&de.filter(x=>x.t===e.t).length>1;const id=e.t;if(both&&sn.has(id))return;sn.add(id);u.append(el("li","k-"+e.k,(sch?"":both?"성산·성서 ":SN[e.s]+" ")+e.t))});sel.append(u)};
         c.onclick=show;c.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}}}
       grid.append(c)}
     const tail=(7-(first+days)%7)%7;for(let i=0;i<tail;i++)grid.append(el("div","cal-d empty"));

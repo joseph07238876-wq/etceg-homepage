@@ -16,6 +16,15 @@
 .cal-w.sat,.cal-d.sat .n{color:var(--blue)}
 .cal-d{background:var(--bg);min-height:92px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .cal-d.empty{background:var(--card)}
+.cal-d.sat{background:color-mix(in srgb,var(--blue) 6%,var(--bg))}
+.cal-d.sun{background:color-mix(in srgb,var(--red) 5%,var(--bg))}
+.cal-d.sat .n{color:var(--blue)}
+.cal-d.hol{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.cal-d.has-exam.sat,.cal-d.has-exam.sun,.cal-d.has-exam.hol{background:var(--redp)}
+.cal-d.has.sat:hover,.cal-d.has.sun:hover,.cal-d.has.hol:hover,.cal-d.on.sat,.cal-d.on.sun,.cal-d.on.hol{background:var(--card)}
+.cal-d.hol .n{color:var(--red)}
+.cal-d .hn{font-size:11.5px;font-weight:700;color:var(--red);line-height:1.25;word-break:keep-all}
+.cal-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--card);font-size:14px;color:var(--mute)}
 .cal-d .n{font-weight:700;font-size:14px}
 .cal-d.today{box-shadow:inset 0 0 0 2px var(--ink)}
 .cal-d.today .n::after{content:" 오늘";font-size:11px;color:var(--red)}
@@ -32,7 +41,8 @@
 .cal-sel ul{margin:4px 0 0;padding-left:0;list-style:none}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13px;color:var(--mute)}
 .cal-legend span::before,.cal-up li::before,.cal-sel li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--mute)}
-.k-exam::before{background:var(--ex)!important}.k-mock::before{background:var(--mk)!important}.k-event::before{background:var(--evc)!important}.k-term::before{background:var(--tm)!important}
+.k-exam::before{background:var(--ex)!important}.k-mock::before{background:var(--mk)!important}.k-event::before{background:var(--evc)!important}.k-term::before{background:var(--tm)!important}.k-hol::before,.lg-hol::before{background:color-mix(in srgb,var(--red) 30%,var(--bg))!important;outline:1px solid var(--red)}.lg-sat::before{background:color-mix(in srgb,var(--blue) 20%,var(--bg))!important;outline:1px solid var(--blue)}
+.cal-sel li.k-hol{color:var(--red);font-weight:700}
 .cal-up{margin-top:16px}
 .cal-up h4{margin:0 0 6px;font-size:17px}
 .cal-up ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -47,6 +57,7 @@
   .ev.k-exam{background:var(--ex)}.ev.k-mock{background:var(--mk)}.ev.k-event{background:var(--evc)}.ev.k-term{background:var(--tm)}
   .cal-d{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start}
   .cal-d .n{width:100%;text-align:center}
+  .cal-d .hn{width:100%;text-align:center;font-size:9.5px;letter-spacing:-.03em;overflow:hidden;white-space:nowrap;text-overflow:clip}
   .cal-nav b{font-size:18px;min-width:100px}
   .cal-up time{min-width:96px;font-size:14px}
   .cal-dday b{font-size:18px}
