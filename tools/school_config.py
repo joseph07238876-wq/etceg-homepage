@@ -277,4 +277,4 @@ GYEONGWON = dict(
     g3_label="3학년만 참여하는 진로 탐구 동아리입니다.",
 )
 
-SCHOOLS = [SEONGSAN, SEONGSEO, GYEONGWON]
+SCHOOLS = [SEONGSAN, SEONGSEO]  # 경원고는 별도 페이지 없이 과목·동아리 찾기와 달력에만 사용

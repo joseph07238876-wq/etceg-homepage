@@ -78,7 +78,7 @@ function mount(root){
       const blocks=g===1?[y2,y3,cl,pf]:[y3,y2,cl,pf];
       const grid=el("div","fd-grid");blocks.forEach(b=>grid.append(b));out.append(grid);
       const act=el("div","fd-act");
-      const a=el("a","btn",known.name+" 전담 페이지에서 더 보기 →");a.href="schools/"+known.slug+".html#c-"+tr;act.append(a);
+      if(known.page){const a=el("a","btn",known.name+" 전담 페이지에서 더 보기 →");a.href="schools/"+known.slug+".html#c-"+tr;act.append(a)}
       act.append(consult(sname,g,tname));out.append(act);
     }else{
       out.append(el("p","fd-warn",(sc==="kw"?"경원고":"「"+sname+"」")+"는 아직 학교별 편제표 분석이 올라가 있지 않아, 2022 개정 교육과정 기준의 계열 공통 추천을 보여 드립니다. 상담 때 학교 편제표에 맞춰 정확히 짚어 드려요."));
