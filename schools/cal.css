@@ -8,7 +8,14 @@
 .cal-nav b{font:700 20px "IBM Plex Sans KR",sans-serif;min-width:120px;text-align:center}
 .cal-nav button,.cal-filt button{min-height:40px;min-width:40px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;padding:0 12px}
 .cal-nav button:disabled{opacity:.35;cursor:default}
-.cal-filt{display:flex;gap:6px}
+.cal-filt{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.cal-fr{display:flex;flex-wrap:wrap;gap:6px}
+.cal-fr.grp button{font-size:14px}
+.cal-fr.hs button,.cal-fr.ms button{min-height:36px;font-size:14px;padding:0 11px;font-weight:600}
+.cal-fr.ms button{border-style:dashed}
+.cal-today{min-height:40px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;padding:0 14px}
+.cal-dl{display:flex;flex-direction:column;gap:2px;font-weight:500;min-width:0;flex:1}
+.cal-sel li em{font-style:normal;font-weight:700;margin-right:6px}
 .cal-filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
 .cal-w{background:var(--card);text-align:center;font-weight:700;font-size:13px;padding:6px 0;color:var(--mute)}
