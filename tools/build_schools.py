@@ -22,7 +22,7 @@ def kind(t):
 
 
 def is_dec(w):
-    return bool(re.search(r"12", w))
+    return bool(re.search(r"(?<![0-9])12(월|/)", w))
 
 
 def perf_section(data, eng_note):
@@ -43,12 +43,12 @@ def perf_section(data, eng_note):
         out.append(f'<div class="tp" data-g="{g}"{"" if g == 1 else " hidden"}>')
         if g == 3:
             out.append('<p class="src">3학년은 2024학년도 입학생(2015 개정 교육과정) 과목입니다. 대부분 9~10월에 마무리되었습니다.</p>')
-        subs = sorted(by[g], key=lambda s: (0 if "영어" in s["subject"] else 1))
+        subs = sorted(by[g], key=lambda s: (0 if ("영어" in s["subject"] or "영미" in s["subject"]) else 1))
         for s in subs:
-            eng = "영어" in s["subject"]
+            eng = "영어" in s["subject"] or "영미" in s["subject"]
             sp = s["split"]
             split = (f"지필 {sp[0]} · 수행 {sp[1]}" if len(sp) == 2 and sp[0] not in ("-", "-%", "0%")
-                     else "수행평가 100%")
+                     else "이수 과목 (성적 미산출)" if sp and sp[0] in ("이수", "P/F") else "수행평가 100%")
             out.append(f'<div class="pa{" eng" if eng else ""}"><h4>{E(s["subject"])}<span class="sp">{split}</span>'
                        + ('<span class="eb">영어 전문 관리</span>' if eng else "") + "</h4><ul>")
             for p in s["perf"]:

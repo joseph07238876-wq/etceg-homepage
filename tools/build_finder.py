@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from school_config import SEONGSAN, SEONGSEO
+from school_config import SEONGSAN, SEONGSEO, GYEONGWON
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -36,7 +36,7 @@ def school(S):
     return {"name": S["name"], "slug": S["slug"], "careers": out}
 
 
-data = {"ss": school(SEONGSAN), "sx": school(SEONGSEO)}
+data = {"ss": school(SEONGSAN), "sx": school(SEONGSEO), "kw": school(GYEONGWON)}
 js = "/* 자동 생성: tools/build_finder.py */\nwindow.ETC_FINDER=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
 (ROOT / "schools" / "finder-data.js").write_text(js, encoding="utf-8")
 missing = [(k, cl["n"]) for k, s in data.items() for c in s["careers"] for cl in c["club"] if "d" not in cl]
